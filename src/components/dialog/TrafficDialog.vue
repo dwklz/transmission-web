@@ -140,7 +140,6 @@
           <div :class="$style.notes">
             <span>{{ t('trafficDialog.basis') }}</span>
             <span v-if="skewText">{{ skewText }}</span>
-            <span>{{ t('trafficDialog.hint') }}</span>
           </div>
         </template>
 

@@ -165,7 +165,6 @@
     "colGap": "间隔",
     "colPerDay": "日均",
     "basis": "时间基准：服务器时钟（时间按本机时区显示）",
-    "hint": "数值取自 Transmission 的累计计数：相邻两次登录的差值即为该时段的真实流量，页面关闭期间同样计入，所以间隔再久也不会算错",
     "clockSkewAhead": "服务器时间比本机快 {minutes} 分钟，已按服务器时间统计",
     "clockSkewBehind": "服务器时间比本机慢 {minutes} 分钟，已按服务器时间统计",
     "empty": "暂无数据",

@@ -141,10 +141,10 @@
     "empty": "No traffic recorded yet",
     "emptyHint": "Data starts accumulating while this page is open; keep it open to keep recording",
     "since": "Recording since {date}",
-    "basis": "Day boundary: server time (UTC)",
+    "basis": "Day boundary: server time (UTC+8)",
     "clockSkewAhead": "Server clock is {minutes} min ahead of this device; stats follow server time",
     "clockSkewBehind": "Server clock is {minutes} min behind this device; stats follow server time",
-    "hint": "Transmission has no traffic history; values are accumulated by this client from sampling and split across days by time, for trend reference only"
+    "hint": "Transmission exposes totals only; daily values are accumulated by this client. Nothing is sampled while the page is closed; gaps are spread proportionally on reopen."
   },
   "aboutDialog": {
     "title": "About Transmission Web",

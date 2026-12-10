@@ -13,8 +13,10 @@ import { useSettingStore } from './setting'
  * 时间基准（统一为服务器时间）：
  * - 采样时刻取服务器时钟：RPC 响应头的 Date（GMT）与本机时间之差即为偏差，
  *   浏览器时钟被改错或与服务器有明显时差时，仍能切到正确的日期；
- * - 日期按该时间的 UTC 日切分，只存一份按天汇总，不做时区副本、不存时区偏好；
- * - 这样同一台 Transmission 不论从哪个时区的浏览器打开，切分规则都一致。
+ * - 日期按「服务器时间 + 固定 UTC+8 偏移」的日历日切分（见 DAY_BOUNDARY_OFFSET_MS），
+ *   只存一份按天汇总，不做时区副本、不存时区偏好；
+ * - 偏移是代码里的常量而非读取浏览器时区，因此同一台 Transmission 不论从哪个
+ *   时区的浏览器打开，切分规则都一致；国内部署时「今天」按北京时间零点换日。
  *
  * 固有限制（UI 里也会提示用户）：
  * 1. 历史只能从本客户端第一次采样开始积累，之前的流量无法追溯；
@@ -39,24 +41,30 @@ export interface ITrafficPoint extends ITrafficDay {
 export const TRAFFIC_HISTORY_DAYS = 14
 
 const STORAGE_PREFIX = 'traffic-history:'
-const STORAGE_VERSION = 3
+/** v4：日切分由 UTC 改为固定 UTC+8，旧的 UTC 日键不再对齐，必须重新积累 */
+const STORAGE_VERSION = 4
 /** 保留天数（只展示 14 天，多留一些便于以后扩展） */
 const KEEP_DAYS = 60
 /** 超过该间隔的采样不再按比例摊（多半是长时间没打开页面，摊了也是猜） */
 const MAX_ALLOCATE_GAP = 30 * 24 * 60 * 60 * 1000
+/**
+ * 日切分偏移：把服务器时间整体平移后取其日历日，等价于在 UTC+8 的零点换日。
+ * 固定常量，不读取浏览器时区，保证任何客户端算出的日键都一致。
+ */
+const DAY_BOUNDARY_OFFSET_MS = 8 * 60 * 60 * 1000
 
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
-/** UTC 日期键 */
+/** 日键（YYYY-MM-DD，按 UTC+8 日历日） */
 const dayKey = (ts: number) => {
-  const d = new Date(ts)
+  const d = new Date(ts + DAY_BOUNDARY_OFFSET_MS)
   return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`
 }
 
-/** 下一个 UTC 零点的时间戳 */
+/** 下一个 UTC+8 零点的时间戳（服务器时间基准） */
 const nextDayStart = (ts: number) => {
-  const d = new Date(ts)
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1)
+  const d = new Date(ts + DAY_BOUNDARY_OFFSET_MS)
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) - DAY_BOUNDARY_OFFSET_MS
 }
 
 const emptyDay = (): ITrafficDay => ({ up: 0, down: 0 })
@@ -217,13 +225,13 @@ export const useTrafficStore = defineStore('traffic', () => {
     }
   }
 
-  /** 最近 count 天的连续序列（按服务器时间 UTC 日切分），缺失日期补 0 */
+  /** 最近 count 天的连续序列（按服务器时间的 UTC+8 日历日切分），缺失日期补 0 */
   const buildSeries = (count: number): ITrafficPoint[] => {
-    const today = new Date(serverNow())
+    const today = new Date(serverNow() + DAY_BOUNDARY_OFFSET_MS)
     const points: ITrafficPoint[] = []
     for (let i = count - 1; i >= 0; i--) {
       const date = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - i))
-      const key = dayKey(date.getTime())
+      const key = dayKey(date.getTime() - DAY_BOUNDARY_OFFSET_MS)
       const day = days.value[key] || emptyDay()
       points.push({
         key,

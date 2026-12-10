@@ -141,10 +141,10 @@
     "empty": "暂无流量数据",
     "emptyHint": "数据从本页面打开时开始累积，保持页面开启即可持续记录",
     "since": "自 {date} 起记录",
-    "basis": "日切分：服务器时间（UTC）",
+    "basis": "日切分：服务器时间（UTC+8）",
     "clockSkewAhead": "服务器时间比本机快 {minutes} 分钟，已按服务器时间统计",
     "clockSkewBehind": "服务器时间比本机慢 {minutes} 分钟，已按服务器时间统计",
-    "hint": "Transmission 不提供历史流量，数据由客户端采样累积；跨天按时间比例分摊，仅供趋势参考"
+    "hint": "Transmission 只提供累计值，日数据由本客户端采样累积；页面关闭期间不采样，重开后按时间比例分摊"
   },
   "aboutDialog": {
     "title": "关于 Transmission Web",

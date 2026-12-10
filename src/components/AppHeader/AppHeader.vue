@@ -134,7 +134,7 @@
     <ChangeDirDialog v-model:show="showChangeDirDialog" />
     <ChangeLables v-model:show="showChangeLabelDialog" />
     <SettingsDialog v-model:show="showSettingsDialog" />
-    <TrafficTrendDialog v-model:show="showTrafficDialog" />
+    <TrafficDialog v-model:show="showTrafficDialog" />
   </div>
 </template>
 <script setup lang="ts">
@@ -160,7 +160,7 @@ import { useMessage } from 'naive-ui'
 import { sleep } from '@/utils'
 import { priorityOptions } from './priority'
 import SettingsDialog from '../dialog/settings/SettingsDialog.vue'
-import TrafficTrendDialog from '../dialog/TrafficTrendDialog.vue'
+import TrafficDialog from '../dialog/TrafficDialog.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import { useIsSmallScreen } from '@/composables/useIsSmallScreen'
 import { useI18n } from 'vue-i18n'

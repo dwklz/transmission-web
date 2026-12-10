@@ -178,7 +178,7 @@
   "aboutDialog": {
     "title": "About Transmission Web",
     "webClient": "Transmission Web Frontend",
-    "version": "Transmission version: {version}",
+    "version": "Transmission Version: {version}",
     "clientVersion": "Client Version: {version}",
     "server": "Server: {server}",
     "author": "Author"

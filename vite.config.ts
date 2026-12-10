@@ -20,7 +20,7 @@ function mobileIndexPlugin(): Plugin {
     name: 'transmission-mobile-index',
     apply: 'build',
     configResolved(config) {
-      outDir = config.build.outDir
+      outDir = path.resolve(config.root, config.build.outDir)
     },
     closeBundle() {
       const source = path.resolve(outDir, 'index.html')

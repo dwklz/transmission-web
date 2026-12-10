@@ -288,13 +288,7 @@ export const useTorrentStore = defineStore('torrent', () => {
   })
 
   // 状态栏展示用：当前生效的筛选条件（多个筛选同时存在时全部列出）
-  const activeFilterTags = computed(() => {
-    const values = {} as Record<TorrentFilterKey, string>
-    for (const key of torrentFilterKeys) {
-      values[key] = filterRefs[key].value
-    }
-    return buildFilterTags(values, i18n.global.t)
-  })
+  const activeFilterTags = computed(() => buildFilterTags(effectiveFilters.value, i18n.global.t))
 
   /** 只清除指定维度的筛选（恢复为「全部」），其它筛选条件与列表结果保持不变。 */
   function clearFilter(key: TorrentFilterKey) {
@@ -481,14 +475,14 @@ export const useTorrentStore = defineStore('torrent', () => {
         if (fullFetch) {
           return withDerivedFields({ ...old[index], ...incoming })
         }
-        // 轻量轮询只合并高频字段；派生字段（错误、tracker 状态、站点统计）
-        // 必须在合并之后重算，否则要等到下次完整刷新才会更新。
+        // 轻量轮询只合并高频字段；仅依赖高频字段与已有 trackerStats 的错误和 tracker 状态
+        // 需在合并后重算，其余仅依赖 trackerStats 的站点统计保留上次全量刷新结果。
         const updates = Object.fromEntries(
           pollingFields
             .filter((field) => field in incoming)
             .map((field) => [field, incoming[field as keyof Torrent]])
         )
-        return withDerivedFields({ ...old[index], ...updates })
+        return withDerivedFields({ ...old[index], ...updates }, false)
       })
       torrents.value = newRes
       const activeIds = new Set(newRes.map((t) => t.id))
@@ -524,7 +518,7 @@ export const useTorrentStore = defineStore('torrent', () => {
     const index = mapTorrentsIndex.value[id]
     const detail = res?.arguments?.torrents?.[0]
     if (index !== undefined && detail) {
-      Object.assign(torrents.value[index], normalizeTorrent(detail))
+      Object.assign(torrents.value[index], withDerivedFields({ ...torrents.value[index], ...normalizeTorrent(detail) }))
     }
   }
 

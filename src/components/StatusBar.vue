@@ -8,6 +8,8 @@
           :type="tag.type"
           size="small"
           closable
+          :internal-close-focusable="false"
+          :internal-close-is-button-tag="false"
           :class="$style.filterTag"
           :title="clearFilterTip(tag)"
           :aria-label="clearFilterTip(tag)"
@@ -511,21 +513,11 @@ function onClearFilter(key: TorrentFilterKey) {
 }
 
 @media (max-width: 720px) {
-  .actions {
-    min-width: 0;
-    flex-shrink: 1;
-
-    > :not(.transfer) {
-      flex-shrink: 0;
-    }
-  }
-
   .total {
     display: none;
   }
 
   .transfer {
-    min-width: 0;
     padding: 0 6px;
   }
 }

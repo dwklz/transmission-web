@@ -585,17 +585,22 @@ export const normalizeTorrent = (torrent: Torrent): Torrent => {
 
 /**
  * 计算列表展示用的派生字段。
- * 轻量轮询与完整拉取合并后都要调用一次，否则错误状态、站点统计会停留在上次完整刷新的结果。
+ * 轻量轮询与完整拉取合并后都要调用一次，否则错误状态、tracker 状态会停留在上次完整刷新的结果；
+ * 轻量轮询未拉取 trackerStats 时可传 includeTrackerStats = false，跳过仅依赖 trackerStats 的派生统计。
  */
-export const withDerivedFields = (torrent: Torrent): Torrent => ({
+export const withDerivedFields = (torrent: Torrent, includeTrackerStats = true): Torrent => ({
   ...torrent,
   cachedError: getTorrentError(torrent),
   cachedTrackerStatus: getTrackerStatus(torrent),
-  // 主要的 tracker，并进行格式化
-  cachedMainTracker: getTorrentMainTracker(torrent),
-  //做种总数
-  cachedSeedsTotal: getSeedsTotal(torrent),
-  // 当前下载总数
-  cachedPeersTotal: getPeersTotal(torrent)
+  ...(includeTrackerStats
+    ? {
+        // 主要的 tracker，并进行格式化
+        cachedMainTracker: getTorrentMainTracker(torrent),
+        // 做种总数
+        cachedSeedsTotal: getSeedsTotal(torrent),
+        // 当前下载总数
+        cachedPeersTotal: getPeersTotal(torrent)
+      }
+    : {})
 })
 

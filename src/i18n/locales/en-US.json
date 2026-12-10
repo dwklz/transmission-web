@@ -132,6 +132,20 @@
     "trackerUpload": "Tracker Upload",
     "trackerUploadHint": "Attributed to the primary tracker; multi-tracker torrents are counted once to avoid double counting"
   },
+  "trafficDialog": {
+    "title": "Transfer Activity",
+    "download": "Download",
+    "upload": "Upload",
+    "ratio": "Ratio",
+    "dailyAverage": "Daily Avg",
+    "empty": "No traffic recorded yet",
+    "emptyHint": "Data starts accumulating while this page is open; keep it open to keep recording",
+    "since": "Recording since {date}",
+    "basis": "Day boundary: server time (UTC)",
+    "clockSkewAhead": "Server clock is {minutes} min ahead of this device; stats follow server time",
+    "clockSkewBehind": "Server clock is {minutes} min behind this device; stats follow server time",
+    "hint": "Transmission has no traffic history; values are accumulated by this client from sampling and split across days by time, for trend reference only"
+  },
   "aboutDialog": {
     "title": "About Transmission Web",
     "webClient": "Transmission Web Frontend",

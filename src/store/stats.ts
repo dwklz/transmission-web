@@ -13,10 +13,9 @@ export const useStatsStore = defineStore('stats', () => {
     const res = await rpc.sessionStats()
     if (res?.arguments) {
       stats.value = res.arguments
-      // 顺带把累计计数喂给流量历史，按天累积（不额外增加 RPC 请求）
       const cumulative = res.arguments['cumulative-stats']
       if (cumulative) {
-        // 顺带把累计计数喂给「传输情况」，不额外增加 RPC 请求
+        // 顺带把累计计数喂给「传输情况」，复用这次轮询，不额外增加 RPC 请求
         trafficStore.record(
           Number(cumulative.uploadedBytes) || 0,
           Number(cumulative.downloadedBytes) || 0,

@@ -28,7 +28,8 @@
     "add": "Add",
     "save": "Save",
     "close": "Close",
-    "minutes": "minutes"
+    "minutes": "minutes",
+    "storageLocation": "Storage location"
   },
   "header": {
     "title": "Transmission Web"
@@ -79,7 +80,12 @@
     "readFileFailed": "Failed to read file",
     "readFileFailedCount": "Failed to read {count} files",
     "dropTorrentHint": "Drop torrent files here to add",
-    "dropTorrentSubHint": "Supports single or multiple .torrent files"
+    "dropTorrentSubHint": "Supports single or multiple .torrent files",
+    "progressRunning": "Adding {done} / {total}",
+    "progressDone": "Finished {done} / {total}",
+    "progressAdded": "Added {count}",
+    "progressDuplicate": "Duplicate {count}",
+    "progressFailed": "Failed {count}"
   },
   "deleteDialog": {
     "title": "Delete Torrent Confirmation",
